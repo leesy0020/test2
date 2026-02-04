@@ -1,8 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { getConfig } from './config/env.config';
+
+const config = getConfig();
 
 test('Hanssem Mall Login, My Page Menu, and Logout Test', async ({ page }) => {
-    // 1. 한샘몰 홈 접속
-    await page.goto('https://stg-store.hanssem.com');
+    // 1. 한샘몰 홈 접속 (baseURL 사용)
+    await page.goto('/');
 
     // 팝업 닫기
     try {
@@ -16,7 +19,7 @@ test('Hanssem Mall Login, My Page Menu, and Logout Test', async ({ page }) => {
 
     // 2. 로그인 페이지로 이동 및 로그인 실행
     console.log('Navigating to login page...');
-    await page.goto('https://stagemall.hanssem.com/customer/mallLoginMain.do?returnUrl=https%3A%2F%2Fstg-store.hanssem.com%2F', { waitUntil: 'load' });
+    await page.goto(`${config.mallUrl}/customer/mallLoginMain.do?returnUrl=${encodeURIComponent(config.baseUrl + '/')}`, { waitUntil: 'load' });
 
     const userId = 'leesy_0305@naver.com';
     const userPw = 'hanssem01!';

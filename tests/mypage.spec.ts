@@ -1,8 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { getConfig } from './config/env.config';
+
+const config = getConfig();
 
 test('Hanssem Mall My Page Comprehensive Menu Test', async ({ page }) => {
-    // 1. 한샘몰 홈 접속
-    await page.goto('https://stg-store.hanssem.com');
+    // 1. 한샘몰 홈 접속 (baseURL 사용)
+    await page.goto('/');
 
     // 팝업 닫기
     try {
@@ -16,13 +19,13 @@ test('Hanssem Mall My Page Comprehensive Menu Test', async ({ page }) => {
 
     // 2. 로그인 수행
     console.log('Logging in...');
-    await page.goto('https://stagemall.hanssem.com/customer/mallLoginMain.do?returnUrl=https%3A%2F%2Fstg-store.hanssem.com%2F');
+    await page.goto(`${config.mallUrl}/customer/mallLoginMain.do?returnUrl=${encodeURIComponent(config.baseUrl + '/')}`);
     await page.fill('#custID', 'leesy_0305@naver.com');
     await page.fill('#passwd', 'hanssem01!');
 
     // 로그인 버튼 클릭 및 홈 이동 대기
     await Promise.all([
-        page.waitForURL('https://stg-store.hanssem.com/', { timeout: 30000 }),
+        page.waitForURL(config.baseUrl + '/', { timeout: 30000 }),
         page.click('.botton_st_04.black')
     ]);
 
@@ -97,7 +100,7 @@ test('Hanssem Mall My Page Comprehensive Menu Test', async ({ page }) => {
                 expect(page.url()).not.toContain('error');
 
                 // 다시 마이페이지 메인으로 복원
-                await page.goto('https://stagemall.hanssem.com/mypage/mypageMain.do');
+                await page.goto(`${config.mallUrl}/mypage/mypageMain.do`);
             } else {
                 console.log(`  Warning: Menu link for ${menu.name} is not visible.`);
             }

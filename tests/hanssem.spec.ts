@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
 
+
 test('Hanssem Mall Furniture Page Navigation and Image Spacing Check', async ({ page }) => {
-    // 1. Hanssem Mall 스테이징 페이지 접속 (직접 이동)
+    // 1. Hanssem Mall 스테이징 페이지 접속 (baseURL 사용)
     console.log('Navigating to /furnishing...');
-    await page.goto('https://stg-store.hanssem.com/furnishing', { waitUntil: 'load' });
+    await page.goto('/furnishing', { waitUntil: 'load' });
 
     console.log('Current URL:', page.url());
     console.log('Page Title:', await page.title());
